@@ -218,6 +218,36 @@ class TestInitiativesDashboardsAndStreaming(unittest.TestCase):
             self.assertEqual(d_res["file_count"], 1)
             self.assertGreaterEqual(len(d_res["files"][0]["flags"]), 2)
 
+    def test_report_md_has_exact_five_sections_in_order(self) -> None:
+        from analysis.config import RuntimeConfig
+        from analysis.report_builder import render_report_md
+        from run_all import execute_pipeline
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            cfg = RuntimeConfig(
+                repo_root=root,
+                data_dir=root / "data",
+                dashboards_dir=root / "dashboards",
+                scripts_dir=root / "scripts",
+                outputs_dir=root / "outputs",
+                report_path=root / "REPORT.md",
+            )
+            results = execute_pipeline(cfg, write_outputs=False)
+            md = render_report_md(results)
+            headings = [line.strip() for line in md.splitlines() if line.startswith("## SECTION ")]
+            self.assertEqual(
+                headings,
+                [
+                    "## SECTION 1: MEMO TO THE CEO",
+                    "## SECTION 2: REVENUE BRIDGE",
+                    "## SECTION 3: EVIDENCE FOR EACH INITIATIVE",
+                    "## SECTION 4: WHAT THE AGENT GOT WRONG",
+                    "## SECTION 5: NOT DONE AND NOT KNOWN",
+                ],
+            )
+            self.assertIn("`python run_all.py`", md.splitlines()[0])
+
 
 if __name__ == "__main__":
     unittest.main()
