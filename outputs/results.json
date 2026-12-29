@@ -1,0 +1,186 @@
+{
+  "generated_at": "2026-12-29 10:48:04 UTC",
+  "pipeline_version": "1.0.0",
+  "audit": {
+    "backends": {
+      "duckdb": false,
+      "pyarrow": false,
+      "fastparquet": false,
+      "scipy": false,
+      "psutil": true
+    },
+    "memory_mb": {
+      "process_rss_mb": 75.03,
+      "system_avail_mb": 7226.68,
+      "system_total_mb": 16044.87
+    },
+    "layout": {
+      "items": [
+        {
+          "path": "data/workspaces.parquet",
+          "expected_kind": "file",
+          "exists": false,
+          "size_bytes": null,
+          "file_count": null
+        },
+        {
+          "path": "data/events",
+          "expected_kind": "dir",
+          "exists": false,
+          "size_bytes": null,
+          "file_count": null
+        },
+        {
+          "path": "data/subscriptions.csv",
+          "expected_kind": "file",
+          "exists": false,
+          "size_bytes": null,
+          "file_count": null
+        },
+        {
+          "path": "data/payments.csv",
+          "expected_kind": "file",
+          "exists": false,
+          "size_bytes": null,
+          "file_count": null
+        },
+        {
+          "path": "data/experiment.csv",
+          "expected_kind": "file",
+          "exists": false,
+          "size_bytes": null,
+          "file_count": null
+        },
+        {
+          "path": "data/referrals.csv",
+          "expected_kind": "file",
+          "exists": false,
+          "size_bytes": null,
+          "file_count": null
+        },
+        {
+          "path": "data/support_tickets.csv",
+          "expected_kind": "file",
+          "exists": false,
+          "size_bytes": null,
+          "file_count": null
+        },
+        {
+          "path": "dashboards",
+          "expected_kind": "dir",
+          "exists": false,
+          "size_bytes": null,
+          "file_count": null
+        },
+        {
+          "path": "scripts",
+          "expected_kind": "dir",
+          "exists": false,
+          "size_bytes": null,
+          "file_count": null
+        },
+        {
+          "path": "README.md",
+          "expected_kind": "file",
+          "exists": false,
+          "size_bytes": null,
+          "file_count": null
+        },
+        {
+          "path": "data/README.md",
+          "expected_kind": "file",
+          "exists": false,
+          "size_bytes": null,
+          "file_count": null
+        }
+      ],
+      "missing_items": [
+        "data/workspaces.parquet",
+        "data/events",
+        "data/subscriptions.csv",
+        "data/payments.csv",
+        "data/experiment.csv",
+        "data/referrals.csv",
+        "data/support_tickets.csv",
+        "dashboards",
+        "scripts",
+        "README.md",
+        "data/README.md"
+      ],
+      "data_ready": false
+    },
+    "workspaces_parquet": {
+      "exists": false,
+      "error": "file_missing"
+    },
+    "events_partition_count": 0,
+    "events_sample_files": [],
+    "csv_profiles": {
+      "subscriptions.csv": {
+        "exists": false
+      },
+      "payments.csv": {
+        "exists": false
+      },
+      "experiment.csv": {
+        "exists": false
+      },
+      "referrals.csv": {
+        "exists": false
+      },
+      "support_tickets.csv": {
+        "exists": false
+      }
+    },
+    "dashboard_files": [],
+    "script_files": []
+  },
+  "dashboards": {
+    "status": "blocked_missing_dir",
+    "files": []
+  },
+  "revenue": {
+    "status": "blocked_missing_data",
+    "revenue_metrics": null,
+    "bridge": {
+      "total_change_pp": -6.0,
+      "explained_sum_pp": 0.0,
+      "unexplained_pp": -6.0,
+      "check_sum_pp": -6.0,
+      "bars": [
+        {
+          "cause": "Unexplained / Blocked (raw data not yet supplied)",
+          "impact_pp": -6.0,
+          "range_low_pp": -6.0,
+          "range_high_pp": -6.0,
+          "confidence": "None (Blocked)",
+          "evidence": "Assessment brief reports Q3 revenue fell 6.0% vs Q2, but data/payments.csv, data/subscriptions.csv, and data/workspaces.parquet are absent. Zero figures have been fabricated.",
+          "methodology": "Entire brief-reported headline retained honestly as unexplained."
+        }
+      ]
+    }
+  },
+  "initiatives": {
+    "onboarding_flow": {
+      "status": "blocked_missing_data",
+      "recommendation": "DEFER \u2014 DO NOT CHANGE YET (insufficient evidence; raw data absent)",
+      "confidence": "None (Blocked)",
+      "reason": "Raw dataset files are not present in the repository.",
+      "next_check": "Audit experiment.csv SRM, country restriction, conversion, ARPU, and mature retention."
+    },
+    "europe_price_increase": {
+      "status": "blocked_missing_data",
+      "recommendation": "DEFER \u2014 DO NOT CHANGE YET (insufficient evidence; raw data absent)",
+      "confidence": "None (Blocked)",
+      "reason": "Raw dataset files are not present in the repository.",
+      "next_check": "Run EU vs non-EU DiD pre/post 1 Sep; decompose price vs churn/downgrade/failed renewals."
+    },
+    "referral_programme": {
+      "status": "blocked_missing_data",
+      "recommendation": "DEFER \u2014 DO NOT CHANGE YET (insufficient evidence; raw data absent)",
+      "confidence": "None (Blocked)",
+      "reason": "Raw dataset files are not present in the repository.",
+      "next_check": "Audit referrals.csv duplicates/self-referrals, payout drag, and channel-matched net LTV."
+    }
+  }
+}

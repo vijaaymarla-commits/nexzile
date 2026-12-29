@@ -1,0 +1,134 @@
+{
+  "backends": {
+    "duckdb": false,
+    "pyarrow": false,
+    "fastparquet": false,
+    "scipy": false,
+    "psutil": true
+  },
+  "memory_mb": {
+    "process_rss_mb": 75.03,
+    "system_avail_mb": 7226.68,
+    "system_total_mb": 16044.87
+  },
+  "layout": {
+    "items": [
+      {
+        "path": "data/workspaces.parquet",
+        "expected_kind": "file",
+        "exists": false,
+        "size_bytes": null,
+        "file_count": null
+      },
+      {
+        "path": "data/events",
+        "expected_kind": "dir",
+        "exists": false,
+        "size_bytes": null,
+        "file_count": null
+      },
+      {
+        "path": "data/subscriptions.csv",
+        "expected_kind": "file",
+        "exists": false,
+        "size_bytes": null,
+        "file_count": null
+      },
+      {
+        "path": "data/payments.csv",
+        "expected_kind": "file",
+        "exists": false,
+        "size_bytes": null,
+        "file_count": null
+      },
+      {
+        "path": "data/experiment.csv",
+        "expected_kind": "file",
+        "exists": false,
+        "size_bytes": null,
+        "file_count": null
+      },
+      {
+        "path": "data/referrals.csv",
+        "expected_kind": "file",
+        "exists": false,
+        "size_bytes": null,
+        "file_count": null
+      },
+      {
+        "path": "data/support_tickets.csv",
+        "expected_kind": "file",
+        "exists": false,
+        "size_bytes": null,
+        "file_count": null
+      },
+      {
+        "path": "dashboards",
+        "expected_kind": "dir",
+        "exists": false,
+        "size_bytes": null,
+        "file_count": null
+      },
+      {
+        "path": "scripts",
+        "expected_kind": "dir",
+        "exists": false,
+        "size_bytes": null,
+        "file_count": null
+      },
+      {
+        "path": "README.md",
+        "expected_kind": "file",
+        "exists": false,
+        "size_bytes": null,
+        "file_count": null
+      },
+      {
+        "path": "data/README.md",
+        "expected_kind": "file",
+        "exists": false,
+        "size_bytes": null,
+        "file_count": null
+      }
+    ],
+    "missing_items": [
+      "data/workspaces.parquet",
+      "data/events",
+      "data/subscriptions.csv",
+      "data/payments.csv",
+      "data/experiment.csv",
+      "data/referrals.csv",
+      "data/support_tickets.csv",
+      "dashboards",
+      "scripts",
+      "README.md",
+      "data/README.md"
+    ],
+    "data_ready": false
+  },
+  "workspaces_parquet": {
+    "exists": false,
+    "error": "file_missing"
+  },
+  "events_partition_count": 0,
+  "events_sample_files": [],
+  "csv_profiles": {
+    "subscriptions.csv": {
+      "exists": false
+    },
+    "payments.csv": {
+      "exists": false
+    },
+    "experiment.csv": {
+      "exists": false
+    },
+    "referrals.csv": {
+      "exists": false
+    },
+    "support_tickets.csv": {
+      "exists": false
+    }
+  },
+  "dashboard_files": [],
+  "script_files": []
+}
