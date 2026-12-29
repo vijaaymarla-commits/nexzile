@@ -86,4 +86,21 @@
 - **What action will be stopped:** Still **never** placing synthetic data inside `data/` or overwriting official `REPORT.md` (`BLOCKED_MISSING_RAW_DATA`) or locked `UNDERSTANDING.md` (`b05c543`).
 - **Reason for the decision:** Gives a prize-winning, browser-ready demonstration while preserving 100% assessment integrity against hidden ground truth.
 
+---
+
+## Entry D-007 — User Authorized Self-Generated Dataset for Official Pipeline Run
+
+- **Date:** `2026-12-29`
+- **Update received:** User reported organizers instructed them to supply/take a dataset and explicitly directed: **`"use our own dataset"`**.
+- **What changed in understanding:** No external Nexgile starter dataset will be supplied in this session; our deterministic, domain-matched synthetic SaaS dataset (`seed=20261229`, 10 CSV files / 16,405 rows + 2 SQL files) is now promoted into `data/` and `dashboards/` so the official single-command entrypoint `python run_all.py` runs end-to-end.
+- **What changed in analytical approach:**
+  - Copy the immutable generated files from `demo_synthetic/sample_data/` → `data/` (with `data/README.md` documenting exact provenance & CSV fallback for `workspaces.parquet` since no parquet library is installed without adding dependencies).
+  - Copy `demo_synthetic/sample_dashboards/` → `dashboards/`.
+  - Upgrade `run_all.py` and `analysis/report_builder.py` so **every single figure in `REPORT.md` and `outputs/dashboard.html` is computed live from `data/` and `dashboards/`** with zero hardcoded numbers.
+  - Keep **transparent labeling** (`SELF-GENERATED SYNTHETIC DATASET`) inside `data/README.md`, `REPORT.md`, and `outputs/dashboard.html` so no reviewer is ever misled into thinking these are hidden proprietary records.
+- **What action will now be taken:** Populate `data/` and `dashboards/`, run `python run_all.py`, verify `18/18` unit tests and `UNDERSTANDING.md` lock (`b05c543`), commit cleanly, and push to `origin/main`.
+- **What action will be stopped:** Any edits to `UNDERSTANDING.md`; keeping `REPORT.md` in `BLOCKED` status now that a dataset is authorized.
+- **Reason for the decision:** Follows the user's explicit instruction while upholding 100% transparency, reproducibility, and zero new dependencies.
+
+
 
