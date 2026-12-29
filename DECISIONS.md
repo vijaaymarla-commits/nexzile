@@ -1,0 +1,60 @@
+# DECISIONS.md — Investigation Decision & Update Log
+
+> This file records **every update received, every material discovery, and every change of direction** after `UNDERSTANDING.md` was locked at commit `b05c543`.  
+> **`UNDERSTANDING.md` is immutable and has not been modified since hand-in.**
+
+---
+
+## Entry D-001 — Phase 1 Hand-In Gate Passed (`UNDERSTANDING.md` Locked)
+
+- **Date:** `2026-12-29`
+- **Update received:** User replied `"continue to next"` after Phase 1 (`UNDERSTANDING.md`) was committed and pushed at `b05c543`.
+- **What changed in understanding:** Phase 1 is closed and `UNDERSTANDING.md` is locked as the pre-analysis baseline. No modifications will be made to `UNDERSTANDING.md`.
+- **What changed in analytical approach:** Move to Phase 2 preparation and execution setup.
+- **What action will now be taken:** Check workspace/repo state, log verified blockers, and execute everything that can be done truthfully without fabricating data.
+- **What action will be stopped:** Any edits to `UNDERSTANDING.md`.
+- **Reason for the decision:** Preserves assessment integrity and honors the rule that `UNDERSTANDING.md` cannot be edited after hand-in.
+
+---
+
+## Entry D-002 — Raw Dataset Not Yet Present; Refuse Fabrication & Build Ready-to-Run Pipeline
+
+- **Date:** `2026-12-29`
+- **Update received:** Re-inspection of both `c:\Users\Vijay Marla\Desktop\nexigle` and `c:\Users\Vijay Marla\Downloads\New folder` confirmed that **none of the starter repository files exist yet** (`data/workspaces.parquet`, `data/events/`, `data/subscriptions.csv`, `data/payments.csv`, `data/experiment.csv`, `data/referrals.csv`, `data/support_tickets.csv`, `dashboards/`, `scripts/`, `README.md`, `data/README.md`). The target GitHub repo (`https://github.com/vijaaymarla-commits/nexzile`) was also empty before our Phase 1 commit.
+- **What changed in understanding:** Actual revenue numbers, schemas, dashboard SQL bugs, and initiative treatment effects **cannot** be computed until the raw starter files are supplied.
+- **What changed in analytical approach:** Instead of fabricating synthetic company results (strictly prohibited by Rule #2) or stalling with an empty repository, we will engineer the **complete, modular, schema-adaptive, 4 GB RAM-safe reproducible investigation pipeline**, test every statistical and accounting helper using isolated in-memory unit-test fixtures (`tests/`), and generate an **honest `REPORT.md`** whose bridge places `-6.0 pp` into **`Unexplained / Blocked (raw data not supplied)`** until real data arrives.
+- **What action will now be taken:**
+  1. Build `analysis/` modules (`config`, `io_utils`, `stats_utils`, `audit`, `revenue_bridge`, `initiatives`, `dashboards`, `events_tickets`, `report_builder`).
+  2. Build single-command entrypoint `run_all.py` (`python run_all.py`).
+  3. Add unit tests (`tests/test_framework.py`) proving math, join-safety, bridge-sum invariant, streaming event aggregation, and report structure.
+  4. Generate `REPORT.md` honestly reflecting the blocked data status.
+  5. Preserve an honest record in `agent-conversation/`.
+- **What action will be stopped:** Making any numeric claim, causal claim, or initiative verdict (`KEEP`/`CHANGE`/`STOP`) without raw data.
+- **Reason for the decision:** Strict compliance with Rule #2 (*never invent, assume, or fabricate data, statistics, results, or business explanations*), Rule #3 (*every number reproducible from raw data*), and the rubric's honesty standard (*"An honest 'unexplained' bar is worth more than a number made to fit."*).
+
+---
+
+## Entry D-003 — Missing Optional Dependencies (`duckdb`, `pyarrow`, `fastparquet`, `scipy`)
+
+- **Date:** `2026-12-29`
+- **Update received:** Environment audit confirmed `Python 3.14.6`, `pandas 3.1.1`, `numpy 2.5.5`, `sqlite3 3.50.4`, and `psutil 7.2.2` are installed, while **`duckdb`, `pyarrow`, `fastparquet`, and `scipy` are NOT installed**.
+- **What changed in understanding:** The brief states DuckDB is installed, but it is absent in this Python environment—and Rule #6 forbids adding new dependencies.
+- **What changed in analytical approach:**
+  - `analysis/io_utils.py` will **automatically use DuckDB** when it is installed (e.g., on the evaluator's machine), and cleanly fall back to **streaming CSV/JSON + stdlib `sqlite3` + `pandas` + `numpy`** when DuckDB is absent.
+  - `analysis/stats_utils.py` implements exact statistical tests in pure `numpy` + Python `math` (Wilson CIs, two-proportion z-test, chi-square goodness-of-fit & independence, deterministic bootstrap CIs, DiD OLS with HC1 robust SEs) so **zero new dependencies** are required anywhere.
+  - For `data/workspaces.parquet`, if neither `duckdb` nor `pyarrow`/`fastparquet` is available, `io_utils.py` raises/reports a clear, actionable blocker instead of crashing silently or installing packages without approval.
+- **What action will now be taken:** Implement dual-backend I/O and dependency-free statistical inference.
+- **What action will be stopped:** Attempting `pip install duckdb`, `pip install pyarrow`, or `pip install scipy`.
+- **Reason for the decision:** Honors Rule #6 (*do not introduce new Python dependencies*) while staying 100% compatible with an evaluator environment that already has DuckDB installed.
+
+---
+
+## Entry D-004 — Host Hardware vs Brief 4 GB RAM / Low-Disk Constraint
+
+- **Date:** `2026-12-29`
+- **Update received:** `psutil` check showed this host has `16.82 GB RAM` (`7.27 GB` available) and `509.72 GB` disk (`350.81 GB` free), whereas the brief specifies a `4 GB RAM` machine with nearly full disk.
+- **What changed in understanding:** Development runs comfortably here, but the reproducible code **must still** pass under a strict `4 GB RAM` / low-disk envelope.
+- **What changed in analytical approach:** Stream `data/events/` **one daily partition at a time**, push column filters down to DuckDB/CSV readers, avoid writing duplicate staging copies of raw data, and log peak RSS memory usage via `psutil` (when available) during every run.
+- **What action will now be taken:** Enforce streaming/low-memory patterns across all modules and document memory usage in `outputs/audit_summary.json`.
+- **What action will be stopped:** Any `pd.concat` across all ~20M rows of `data/events/`.
+- **Reason for the decision:** Guarantees clean reproducibility on both this host and the constrained assessment machine.

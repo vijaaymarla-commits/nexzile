@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+
+# Temporary / local OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.sqlite-journal
+*.duckdb.wal
+
+# Do NOT ignore raw data or final deliverables if committed later;
+# keep temporary large caches out of Git.
+outputs/tmp/
