@@ -56,6 +56,18 @@
 
 ---
 
+## Turn 4 — Isolated Synthetic Demonstration (`demo_synthetic/`) Built & Run
+
+- **User request:** Asked to solve the problem and show live executable output.
+- **Integrity decision (`DECISIONS.md` D-005):** Kept `UNDERSTANDING.md` immutable (`b05c543`), kept `data/` absent, and kept official `REPORT.md` strictly `BLOCKED_MISSING_RAW_DATA`. Built a completely isolated `demo_synthetic/` walkthrough (`SYNTHETIC ILLUSTRATIVE WALKTHROUGH — NOT NEXGILE DATA`) running the real `analysis/` modules end-to-end on small generated CSVs.
+- **Self-catches during Turn 4:**
+  1. Fixed console print to show `dedup_pay` (`$20,215.00`) next to deduped net contribution (`$-10,758.90`), plus `raw_pay` and `dups` separately so every printed equation balances to the cent.
+  2. Made the demo's onboarding verdict text dynamic so it matches the actual `srm_flagged_001` result (`False`, `p=0.1943`) rather than hardcoding an SRM warning.
+  3. Added realistic invoice variance (`N(0, 4)`) so the Europe DiD HC1 confidence interval is non-degenerate (`[+6.66, +7.74]`).
+- **Verification:** `python demo_synthetic/run_demo.py` (exit `0`) + `python -m unittest discover -s tests` (`18/18` passing in `0.059s`).
+
+---
+
 ## Remaining Action for User
 
 Supply the actual starter dataset/repository (`data/`, `dashboards/`, `scripts/`, `README.md`, `data/README.md`) and run `python run_all.py` in an environment with DuckDB/PyArrow pre-installed to populate all quantitative findings from raw data.

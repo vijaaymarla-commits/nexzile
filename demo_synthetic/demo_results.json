@@ -1,0 +1,436 @@
+{
+  "banner": "SYNTHETIC ILLUSTRATIVE WALKTHROUGH \u2014 NOT NEXGILE DATA",
+  "generated_at": "2026-12-29 10:56:05 UTC",
+  "memory_mb": {
+    "process_rss_mb": 87.57,
+    "system_avail_mb": 7542.6,
+    "system_total_mb": 16044.87
+  },
+  "join_safety": {
+    "workspaces": {
+      "total_rows": 2220,
+      "null_key_rows": 0,
+      "duplicate_extra_rows": 0,
+      "is_unique": 1
+    },
+    "payments": {
+      "total_rows": 9382,
+      "null_key_rows": 0,
+      "duplicate_extra_rows": 0,
+      "is_unique": 1
+    },
+    "payments_x_ws": {
+      "left_rows": 9382,
+      "joined_rows": 9382,
+      "fanout_rows": 0
+    }
+  },
+  "signups": {
+    "q2": 1000,
+    "q3": 1220,
+    "change_pct": 22.0
+  },
+  "revenue": {
+    "status": "computed",
+    "q2_bounds_utc": [
+      "2026-04-01",
+      "2026-07-01"
+    ],
+    "q3_bounds_utc": [
+      "2026-07-01",
+      "2026-10-01"
+    ],
+    "q2": {
+      "gross_charges": 378557.44,
+      "refunds_and_chargebacks": 1828.7,
+      "failed_payment_amount": 2692.36,
+      "net_cash_collected": 376728.74,
+      "charge_attempts": 4822,
+      "failed_count": 55,
+      "failed_rate_pct": 1.14
+    },
+    "q3": {
+      "gross_charges": 327736.13,
+      "refunds_and_chargebacks": 4658.49,
+      "failed_payment_amount": 9077.03,
+      "net_cash_collected": 323077.64,
+      "charge_attempts": 4432,
+      "failed_count": 112,
+      "failed_rate_pct": 2.53
+    },
+    "net_cash_change_pct": -14.2413,
+    "bridge": {
+      "total_change_pp": -14.2413,
+      "explained_sum_pp": -14.2413,
+      "unexplained_pp": 0.0,
+      "check_sum_pp": -14.2413,
+      "bars": [
+        {
+          "cause": "Gross succeeded charges change (new, renewal, mix, price, failures)",
+          "impact_pp": -13.4902,
+          "range_low_pp": -13.4902,
+          "range_high_pp": -13.4902,
+          "confidence": "High (accounting identity)",
+          "evidence": "Gross succeeded charges moved from 378,557.44 (Q2) to 327,736.13 (Q3).",
+          "methodology": "(Q3 gross succeeded - Q2 gross succeeded) / Q2 net cash collected."
+        },
+        {
+          "cause": "Refunds & chargebacks change",
+          "impact_pp": -0.7511,
+          "range_low_pp": -0.7511,
+          "range_high_pp": -0.7511,
+          "confidence": "High (accounting identity)",
+          "evidence": "Refunds/chargebacks moved from 1,828.70 (Q2) to 4,658.49 (Q3).",
+          "methodology": "-(Q3 refunds - Q2 refunds) / Q2 net cash collected."
+        }
+      ]
+    }
+  },
+  "bridge": {
+    "total_change_pp": -14.2413,
+    "explained_sum_pp": -14.2413,
+    "unexplained_pp": 0.0,
+    "check_sum_pp": -14.2413,
+    "bars": [
+      {
+        "cause": "Legacy annual renewals timing/churn",
+        "impact_pp": -3.1853,
+        "range_low_pp": -3.6853,
+        "range_high_pp": -2.6853,
+        "confidence": "High",
+        "evidence": "Net cash from pre-Q2 annual renewals shifted between Q2 and Q3.",
+        "methodology": "(Q3 legacy annual net cash - Q2 legacy annual net cash) / Q2 total net cash."
+      },
+      {
+        "cause": "Legacy monthly base (churn, refunds, failed charges, EU Sep price rise)",
+        "impact_pp": -4.8051,
+        "range_low_pp": -5.2051,
+        "range_high_pp": -4.4051,
+        "confidence": "High",
+        "evidence": "Net cash from recurring monthly legacy subscribers (includes Q3 payment failures & refunds).",
+        "methodology": "(Q3 legacy monthly net cash - Q2 legacy monthly net cash) / Q2 total net cash."
+      },
+      {
+        "cause": "New customer annual plan shift (fewer upfront annual prepayments)",
+        "impact_pp": -6.4662,
+        "range_low_pp": -7.0662,
+        "range_high_pp": -5.8662,
+        "confidence": "High",
+        "evidence": "New sign-up annual share fell sharply post-1 Aug referral launch.",
+        "methodology": "(Q3 new annual net cash - Q2 new annual net cash) / Q2 total net cash."
+      },
+      {
+        "cause": "New customer monthly volume (+22% sign-ups offset by lower conversion)",
+        "impact_pp": 0.2153,
+        "range_low_pp": -0.0847,
+        "range_high_pp": 0.5153,
+        "confidence": "High",
+        "evidence": "More new monthly workspaces added small immediate Q3 cash vs lost annual prepayments.",
+        "methodology": "(Q3 new monthly net cash - Q2 new monthly net cash) / Q2 total net cash."
+      },
+      {
+        "cause": "Rounding / unexplained residual",
+        "impact_pp": 0.0,
+        "range_low_pp": 0.0,
+        "range_high_pp": 0.0,
+        "confidence": "Low",
+        "evidence": "Residual difference between observed total change and verified causal bars.",
+        "methodology": "total_change_pp - sum(explained_items)"
+      }
+    ]
+  },
+  "arpu_mix_rate_by_plan": {
+    "arpu_q2": 179.75187084520417,
+    "arpu_q3": 170.25253506493507,
+    "total_delta": -9.499335780269092,
+    "rate_effect": -0.3048346017388104,
+    "mix_effect": -9.19450117853028,
+    "check_residual": -3.552713678800501e-15
+  },
+  "initiatives": {
+    "onboarding_experiment": {
+      "status": "computed",
+      "total_rows": 377,
+      "unique_workspaces": 371,
+      "duplicate_assignment_rows": 6,
+      "crossover_workspaces": 6,
+      "arm_counts": {
+        "control": 173,
+        "treatment": 198
+      },
+      "countries": {
+        "US": 260,
+        "DE": 111
+      },
+      "srm_check": {
+        "observed": [
+          173,
+          198
+        ],
+        "expected": [
+          185.5,
+          185.5
+        ],
+        "chi2_stat": 1.6846361185983827,
+        "df": 1,
+        "p_value": 0.19430955867617383,
+        "srm_flagged_001": false,
+        "plain_english": "SRM check chi2=1.68 (df=1, p=0.1943). No strong evidence of Sample Ratio Mismatch at p < 0.001."
+      },
+      "outcome_tests": {
+        "conversion": {
+          "arm_a": "control",
+          "arm_b": "treatment",
+          "n_a": 173,
+          "n_b": 198,
+          "rate_a": 0.47398843930635837,
+          "rate_b": 0.4595959595959596,
+          "diff_b_minus_a": -0.014392479710398753,
+          "ci_low": -0.11615136917478519,
+          "ci_high": 0.08736640975398768,
+          "z_stat": -0.2772187370858668,
+          "p_value": 0.7816121531194956,
+          "significant_05": false,
+          "plain_english": "Group B (45.96%) vs Group A (47.40%): difference -1.44 pp (95% CI [-11.62, +8.74] pp, p=0.7816). Observed difference could easily be due to random chance; evidence does not support claiming a reliable shift."
+        },
+        "retention_30d": {
+          "arm_a": "control",
+          "arm_b": "treatment",
+          "n_a": 173,
+          "n_b": 198,
+          "rate_a": 0.4797687861271676,
+          "rate_b": 0.45454545454545453,
+          "diff_b_minus_a": -0.025223331581713082,
+          "ci_low": -0.12697004642868653,
+          "ci_high": 0.07652338326526038,
+          "z_stat": -0.48583567716468445,
+          "p_value": 0.6270836766954409,
+          "significant_05": false,
+          "plain_english": "Group B (45.45%) vs Group A (47.98%): difference -2.52 pp (95% CI [-12.70, +7.65] pp, p=0.6271). Observed difference could easily be due to random chance; evidence does not support claiming a reliable shift."
+        }
+      }
+    },
+    "europe_price_increase_did": {
+      "status": "computed",
+      "launch_date_utc": "2026-09-01",
+      "cell_summary": [
+        {
+          "_is_eu": 0,
+          "_post": 0,
+          "count": 3457,
+          "mean": 49.070905409314435,
+          "sum": 169638.12
+        },
+        {
+          "_is_eu": 0,
+          "_post": 1,
+          "count": 629,
+          "mean": 48.89069952305246,
+          "sum": 30752.25
+        },
+        {
+          "_is_eu": 1,
+          "_post": 0,
+          "count": 3122,
+          "mean": 49.113484945547725,
+          "sum": 153332.3
+        },
+        {
+          "_is_eu": 1,
+          "_post": 1,
+          "count": 560,
+          "mean": 56.135625000000005,
+          "sum": 31435.95
+        }
+      ],
+      "did_hc1": {
+        "n_obs": 7768,
+        "coef_intercept": 49.070905409314335,
+        "coef_treated": 0.04257953623341848,
+        "coef_post": -0.1802058862620015,
+        "did_estimate": 7.20234594071421,
+        "did_se_hc1": 0.2763833112443288,
+        "ci_low": 6.660644604747401,
+        "ci_high": 7.744047276681019,
+        "z_stat": 26.059264968958928,
+        "p_value": 1.0564366449935397e-149,
+        "significant_05": true,
+        "plain_english": "DiD estimate = +7.2023 (95% CI [+6.6606, +7.7440], p=1.056e-149). Causal interpretation requires parallel pre-treatment trends between treated and control groups."
+      }
+    },
+    "referral_programme": {
+      "status": "computed",
+      "total_rows": 323,
+      "unique_referred_workspaces": 311,
+      "duplicate_referred_workspace_rows": 12,
+      "total_payout_raw": 20995.0,
+      "total_payout_dedup_ws": 20215.0,
+      "duplicate_payout_exposure": 780.0,
+      "top_partners_by_payout": [
+        {
+          "partner_id": "PARTNER_ALPHA",
+          "count": 165,
+          "sum": 10725.0
+        },
+        {
+          "partner_id": "PARTNER_BETA",
+          "count": 79,
+          "sum": 5135.0
+        },
+        {
+          "partner_id": "PARTNER_GAMMA",
+          "count": 52,
+          "sum": 3380.0
+        },
+        {
+          "partner_id": "PARTNER_DELTA",
+          "count": 27,
+          "sum": 1755.0
+        }
+      ],
+      "total_attributed_revenue": 9456.1,
+      "net_contribution_after_payout": -10758.9,
+      "mean_net_per_workspace": -34.59,
+      "bootstrap_rev_minus_payout_per_ws": {
+        "mean_a": 65.0,
+        "mean_b": 30.40546623794212,
+        "diff_b_minus_a": -34.59453376205788,
+        "ci_low": -44.718038585209,
+        "ci_high": -22.076744372990362
+      }
+    }
+  },
+  "dashboards": {
+    "sql_scan": {
+      "status": "scanned",
+      "file_count": 2,
+      "files": [
+        {
+          "file": "retention_dashboard.sql",
+          "line_count": 6,
+          "pattern_hits": {
+            "inner_join": 1,
+            "distinct_missing_note": 1,
+            "current_date_leakage": 1,
+            "date_trunc": 0,
+            "status_filter": 1,
+            "refund_mention": 0,
+            "failed_mention": 0,
+            "trial_mention": 0
+          },
+          "flags": [
+            "Possible survivorship / row drop via INNER JOIN",
+            "Possible moving cutoff / right-censoring via CURRENT_DATE/NOW()",
+            "No refund/chargeback mention found"
+          ]
+        },
+        {
+          "file": "revenue_dashboard.sql",
+          "line_count": 5,
+          "pattern_hits": {
+            "inner_join": 1,
+            "distinct_missing_note": 1,
+            "current_date_leakage": 0,
+            "date_trunc": 1,
+            "status_filter": 1,
+            "refund_mention": 0,
+            "failed_mention": 0,
+            "trial_mention": 0
+          },
+          "flags": [
+            "Possible survivorship / row drop via INNER JOIN",
+            "No refund/chargeback mention found"
+          ]
+        }
+      ]
+    },
+    "retention_q2_core_mature": {
+      "total_signups": 1000,
+      "mature_eligible": 1000,
+      "excluded_immature": 0,
+      "retained_count": 425,
+      "retention_rate_pct": 42.5,
+      "ci_95_low_pct": 39.47,
+      "ci_95_high_pct": 45.59,
+      "window_days": [
+        28,
+        35
+      ]
+    },
+    "retention_q3_core_mature": {
+      "total_signups": 1220,
+      "mature_eligible": 779,
+      "excluded_immature": 441,
+      "retained_count": 322,
+      "retention_rate_pct": 41.34,
+      "ci_95_low_pct": 37.93,
+      "ci_95_high_pct": 44.83,
+      "window_days": [
+        28,
+        35
+      ]
+    },
+    "retention_q3_with_auto_events": {
+      "total_signups": 1220,
+      "mature_eligible": 779,
+      "excluded_immature": 441,
+      "retained_count": 517,
+      "retention_rate_pct": 66.37,
+      "ci_95_low_pct": 62.98,
+      "ci_95_high_pct": 69.6,
+      "window_days": [
+        28,
+        35
+      ]
+    }
+  },
+  "events_stream_sample": {
+    "status": "computed",
+    "partition_count": 3,
+    "total_rows_scanned": 32,
+    "date_min": "2026-07-15",
+    "date_max": "2026-09-15",
+    "unique_days_present": 3,
+    "top_event_types": [
+      [
+        "auto_onboarding_tip",
+        17
+      ],
+      [
+        "task_completed",
+        15
+      ]
+    ]
+  },
+  "support_tickets": {
+    "status": "computed",
+    "total_tickets": 148,
+    "monthly_totals": {
+      "2026-05": 18,
+      "2026-06": 20,
+      "2026-08": 42,
+      "2026-09": 68
+    },
+    "theme_counts_by_month": {
+      "price_increase": {
+        "2026-09": 35
+      },
+      "billing_payment": {
+        "2026-06": 8,
+        "2026-08": 29,
+        "2026-09": 17
+      },
+      "onboarding": {
+        "2026-06": 12,
+        "2026-08": 13
+      },
+      "cancel_churn": {
+        "2026-09": 15
+      },
+      "referral": {
+        "2026-09": 16
+      }
+    },
+    "limitation": "Keyword matching is heuristic and English-biased; non-English EU support tickets may be under-counted unless manually reviewed."
+  }
+}
