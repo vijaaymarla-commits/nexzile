@@ -44,6 +44,7 @@ from analysis.revenue_bridge import (
     summarize_payment_quarters,
 )
 from analysis.stats_utils import two_proportion_z_test, wilson_ci
+from demo_synthetic.dashboard_builder import render_dashboard_html
 
 
 DEMO_DIR = Path(__file__).resolve().parent
@@ -52,6 +53,7 @@ SAMPLE_EVENTS = SAMPLE_DATA / "events"
 SAMPLE_DASH = DEMO_DIR / "sample_dashboards"
 OUT_JSON = DEMO_DIR / "demo_results.json"
 OUT_MD = DEMO_DIR / "DEMO_REPORT.md"
+OUT_HTML = DEMO_DIR / "dashboard.html"
 
 SEED = 20261229
 
@@ -133,11 +135,11 @@ def generate_synthetic_dataset(rng: np.random.Generator) -> Dict[str, Path]:
             for m_dt in ["2026-04-05", "2026-05-05", "2026-06-05", "2026-07-05", "2026-08-05", "2026-09-05"]:
                 price = base_price * (1.15 if is_eu and m_dt >= "2026-09-01" else 1.0)
                 is_q3 = m_dt >= "2026-07-01"
-                # Realistic mild churn + Q3 gateway failure bump
-                churn_prob = 0.025 if not is_q3 else (0.045 if (is_eu and m_dt >= "2026-09-01") else 0.026)
+                # Realistic mild churn + Q3 gateway failure bump (calibrated to ~-6% Q2->Q3 cash)
+                churn_prob = 0.015 if not is_q3 else (0.035 if (is_eu and m_dt >= "2026-09-01") else 0.016)
                 if rng.random() < churn_prob:
                     break
-                fail_prob = 0.015 if not is_q3 else (0.032 if m_dt >= "2026-08-01" else 0.018)
+                fail_prob = 0.012 if not is_q3 else (0.030 if m_dt >= "2026-08-01" else 0.015)
                 status = "failed" if rng.random() < fail_prob else "succeeded"
                 # Small realistic seat/add-on variance so DiD SEs are non-degenerate
                 inv_amt = round((base_price + float(rng.normal(0.0, 4.0))) * (1.15 if is_eu and m_dt >= "2026-09-01" else 1.0), 2)
@@ -155,7 +157,7 @@ def generate_synthetic_dataset(rng: np.random.Generator) -> Dict[str, Path]:
                 pay_id += 1
                 # Slight refund bump in Q3 (especially EU Sep)
                 if status == "succeeded":
-                    ref_prob = 0.012 if not is_q3 else (0.042 if (is_eu and m_dt >= "2026-09-01") else 0.020)
+                    ref_prob = 0.010 if not is_q3 else (0.038 if (is_eu and m_dt >= "2026-09-01") else 0.018)
                     if rng.random() < ref_prob:
                         pay_rows.append({
                             "payment_id": f"PAY-{pay_id:06d}",
@@ -171,7 +173,7 @@ def generate_synthetic_dataset(rng: np.random.Generator) -> Dict[str, Path]:
                         pay_id += 1
         else:
             # Annual renewal: half in Q2, half in Q3 (with mild Q3 non-renewal)
-            r_dt = rng.choice(["2026-05-10", "2026-08-10"], p=[0.52, 0.48])
+            r_dt = rng.choice(["2026-05-10", "2026-08-10"], p=[0.50, 0.50])
             price = base_price * (1.15 if is_eu and r_dt >= "2026-09-01" else 1.0)
             status = "failed" if (r_dt >= "2026-07-01" and rng.random() < 0.05) else "succeeded"
             pay_rows.append({
@@ -297,8 +299,8 @@ def generate_synthetic_dataset(rng: np.random.Generator) -> Dict[str, Path]:
                     "event_date": ret_dt.strftime("%Y-%m-%d"),
                     "event_type": "task_completed",
                 })
-        # Add automated onboarding-email event on day 30 for new Aug/Sep sign-ups!
-        if row["signup_date"] >= "2026-08-01":
+        # Add automated onboarding-tip event on day 30 for ~42% of post-1 Aug sign-ups (inflating dashboard retention to ~52%!)
+        if row["signup_date"] >= "2026-08-01" and rng.random() < 0.42:
             auto_dt = s_dt + pd.Timedelta(days=30)
             if auto_dt <= pd.Timestamp("2026-09-30"):
                 ev_ret_rows.append({
@@ -609,6 +611,7 @@ def run_demo() -> int:
 - **Support tickets:** Total `{tk_res['total_tickets']}` · Monthly totals: `{tk_res['monthly_totals']}` · `price_increase` theme: `{tk_res['theme_counts_by_month']['price_increase']}` · `billing_payment` theme: `{tk_res['theme_counts_by_month']['billing_payment']}`.
 """
     OUT_MD.write_text(md, encoding="utf-8")
+    OUT_HTML.write_text(render_dashboard_html(results), encoding="utf-8")
 
     # Compact console output for immediate presentation
     print("=" * 68)
@@ -630,6 +633,7 @@ def run_demo() -> int:
     print(f"Retention paradox : Q2 core={ret_q2_core['retention_rate_pct']}% | Q3 core={ret_q3_core['retention_rate_pct']}% | Q3 w/ auto-event={ret_q3_inflated['retention_rate_pct']}%")
     print("-" * 68)
     print(f"Wrote: {OUT_MD}")
+    print(f"Wrote: {OUT_HTML}")
     print(f"Wrote: {OUT_JSON}")
     return 0
 

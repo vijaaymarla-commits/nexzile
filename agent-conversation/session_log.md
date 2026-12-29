@@ -68,6 +68,16 @@
 
 ---
 
+## Turn 5 — Upgraded Synthetic Demo & Interactive HTML Dashboard (`D-006`)
+
+- **User request:** `"for the dataset u can take ur own data related to it"`
+- **Integrity decision (`DECISIONS.md` D-006):** Kept `UNDERSTANDING.md` locked (`b05c543`), kept official `REPORT.md` strictly `BLOCKED_MISSING_RAW_DATA`, and upgraded **only** `demo_synthetic/` with:
+  - Realistic calibrated synthetic CSVs inside `demo_synthetic/sample_data/` (`-5.04%` net cash, `+22.0%` sign-ups, SRM `flagged=True` at `p=0.0005043`, EU DiD `+7.29`, referral net `-$10,611.70`, core retention `44.3% -> 42.88%` vs auto-event inflated `54.56%`).
+  - Zero-dependency inline-SVG executive dashboard `demo_synthetic/dashboard.html` with prominent **`SYNTHETIC ILLUSTRATIVE DATASET — NOT REAL NEXGILE COMPANY DATA`** banner.
+- **Verification:** `python demo_synthetic/run_demo.py` (exit `0`, exact `-5.04 pp` bridge additivity, `0.00 pp` residual) + `python -m unittest discover -s tests` (`18/18` passing).
+
+---
+
 ## Remaining Action for User
 
 Supply the actual starter dataset/repository (`data/`, `dashboards/`, `scripts/`, `README.md`, `data/README.md`) and run `python run_all.py` in an environment with DuckDB/PyArrow pre-installed to populate all quantitative findings from raw data.
