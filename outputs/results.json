@@ -1,6 +1,7 @@
 {
-  "generated_at": "2026-12-29 10:48:04 UTC",
-  "pipeline_version": "1.0.0",
+  "generated_at": "2026-12-29 11:31:00 UTC",
+  "pipeline_version": "1.1.0",
+  "dataset_provenance": "SELF-GENERATED SYNTHETIC DATASET (per DECISIONS.md D-007)",
   "audit": {
     "backends": {
       "duckdb": false,
@@ -10,8 +11,8 @@
       "psutil": true
     },
     "memory_mb": {
-      "process_rss_mb": 75.03,
-      "system_avail_mb": 7226.68,
+      "process_rss_mb": 77.84,
+      "system_avail_mb": 5220.96,
       "system_total_mb": 16044.87
     },
     "layout": {
@@ -26,51 +27,51 @@
         {
           "path": "data/events",
           "expected_kind": "dir",
-          "exists": false,
-          "size_bytes": null,
-          "file_count": null
+          "exists": true,
+          "size_bytes": 1151,
+          "file_count": 3
         },
         {
           "path": "data/subscriptions.csv",
           "expected_kind": "file",
-          "exists": false,
-          "size_bytes": null,
+          "exists": true,
+          "size_bytes": 105353,
           "file_count": null
         },
         {
           "path": "data/payments.csv",
           "expected_kind": "file",
-          "exists": false,
-          "size_bytes": null,
+          "exists": true,
+          "size_bytes": 692272,
           "file_count": null
         },
         {
           "path": "data/experiment.csv",
           "expected_kind": "file",
-          "exists": false,
-          "size_bytes": null,
+          "exists": true,
+          "size_bytes": 9918,
           "file_count": null
         },
         {
           "path": "data/referrals.csv",
           "expected_kind": "file",
-          "exists": false,
-          "size_bytes": null,
+          "exists": true,
+          "size_bytes": 13480,
           "file_count": null
         },
         {
           "path": "data/support_tickets.csv",
           "expected_kind": "file",
-          "exists": false,
-          "size_bytes": null,
+          "exists": true,
+          "size_bytes": 8825,
           "file_count": null
         },
         {
           "path": "dashboards",
           "expected_kind": "dir",
-          "exists": false,
-          "size_bytes": null,
-          "file_count": null
+          "exists": true,
+          "size_bytes": 474,
+          "file_count": 2
         },
         {
           "path": "scripts",
@@ -89,23 +90,15 @@
         {
           "path": "data/README.md",
           "expected_kind": "file",
-          "exists": false,
-          "size_bytes": null,
+          "exists": true,
+          "size_bytes": 1780,
           "file_count": null
         }
       ],
       "missing_items": [
         "data/workspaces.parquet",
-        "data/events",
-        "data/subscriptions.csv",
-        "data/payments.csv",
-        "data/experiment.csv",
-        "data/referrals.csv",
-        "data/support_tickets.csv",
-        "dashboards",
         "scripts",
-        "README.md",
-        "data/README.md"
+        "README.md"
       ],
       "data_ready": false
     },
@@ -113,74 +106,580 @@
       "exists": false,
       "error": "file_missing"
     },
-    "events_partition_count": 0,
-    "events_sample_files": [],
+    "events_partition_count": 3,
+    "events_sample_files": [
+      "data\\events\\2026-07-15.csv",
+      "data\\events\\2026-08-15.csv",
+      "data\\events\\2026-09-15.csv"
+    ],
     "csv_profiles": {
       "subscriptions.csv": {
-        "exists": false
+        "exists": true,
+        "row_count": 2787,
+        "column_count": 5,
+        "columns": [
+          "subscription_id",
+          "workspace_id",
+          "plan",
+          "country",
+          "segment"
+        ],
+        "dtypes": {
+          "subscription_id": "str",
+          "workspace_id": "str",
+          "plan": "str",
+          "country": "str",
+          "segment": "str"
+        },
+        "exact_duplicate_rows": 0,
+        "columns_with_nulls_pct": {},
+        "date_bounds_utc": {}
       },
       "payments.csv": {
-        "exists": false
+        "exists": true,
+        "row_count": 9559,
+        "column_count": 9,
+        "columns": [
+          "payment_id",
+          "workspace_id",
+          "country",
+          "plan",
+          "segment",
+          "payment_date",
+          "amount",
+          "status",
+          "type"
+        ],
+        "dtypes": {
+          "payment_id": "str",
+          "workspace_id": "str",
+          "country": "str",
+          "plan": "str",
+          "segment": "str",
+          "payment_date": "str",
+          "amount": "float64",
+          "status": "str",
+          "type": "str"
+        },
+        "exact_duplicate_rows": 0,
+        "columns_with_nulls_pct": {},
+        "date_bounds_utc": {
+          "payment_date": {
+            "min": "2026-04-01T00:00:00+00:00",
+            "max": "2026-09-30T00:00:00+00:00",
+            "unparseable_rows": 0
+          }
+        }
       },
       "experiment.csv": {
-        "exists": false
+        "exists": true,
+        "row_count": 377,
+        "column_count": 5,
+        "columns": [
+          "workspace_id",
+          "arm",
+          "country",
+          "converted",
+          "retained_30d"
+        ],
+        "dtypes": {
+          "workspace_id": "str",
+          "arm": "str",
+          "country": "str",
+          "converted": "int64",
+          "retained_30d": "int64"
+        },
+        "exact_duplicate_rows": 0,
+        "columns_with_nulls_pct": {},
+        "date_bounds_utc": {}
       },
       "referrals.csv": {
-        "exists": false
+        "exists": true,
+        "row_count": 318,
+        "column_count": 5,
+        "columns": [
+          "referral_id",
+          "workspace_id",
+          "partner_id",
+          "payout_amount",
+          "attributed_revenue"
+        ],
+        "dtypes": {
+          "referral_id": "str",
+          "workspace_id": "str",
+          "partner_id": "str",
+          "payout_amount": "float64",
+          "attributed_revenue": "float64"
+        },
+        "exact_duplicate_rows": 0,
+        "columns_with_nulls_pct": {},
+        "date_bounds_utc": {}
       },
       "support_tickets.csv": {
-        "exists": false
+        "exists": true,
+        "row_count": 148,
+        "column_count": 3,
+        "columns": [
+          "ticket_id",
+          "created_at",
+          "body"
+        ],
+        "dtypes": {
+          "ticket_id": "str",
+          "created_at": "str",
+          "body": "str"
+        },
+        "exact_duplicate_rows": 0,
+        "columns_with_nulls_pct": {},
+        "date_bounds_utc": {
+          "created_at": {
+            "min": "2026-05-12T00:00:00+00:00",
+            "max": "2026-09-08T00:00:00+00:00",
+            "unparseable_rows": 0
+          }
+        }
       }
     },
-    "dashboard_files": [],
+    "dashboard_files": [
+      "dashboards\\retention_dashboard.sql",
+      "dashboards\\revenue_dashboard.sql"
+    ],
     "script_files": []
   },
+  "signups": {
+    "q2": 1000,
+    "q3": 1220,
+    "change_pct": 22.0
+  },
+  "join_safety": {
+    "workspaces": {
+      "total_rows": 2220,
+      "null_key_rows": 0,
+      "duplicate_extra_rows": 0,
+      "is_unique": 1
+    },
+    "payments": {
+      "total_rows": 9559,
+      "null_key_rows": 0,
+      "duplicate_extra_rows": 0,
+      "is_unique": 1
+    },
+    "payments_x_ws": {
+      "left_rows": 9559,
+      "joined_rows": 9559,
+      "fanout_rows": 0
+    }
+  },
+  "arpu_mix_rate_by_plan": {
+    "arpu_q2": 179.16280332681015,
+    "arpu_q3": 171.23924131179638,
+    "total_delta": -7.923562015013772,
+    "rate_effect": -3.049119719153941,
+    "mix_effect": -4.874442295859849,
+    "check_residual": 1.7763568394002505e-14
+  },
   "dashboards": {
-    "status": "blocked_missing_dir",
-    "files": []
+    "status": "scanned",
+    "file_count": 2,
+    "files": [
+      {
+        "file": "retention_dashboard.sql",
+        "line_count": 6,
+        "pattern_hits": {
+          "inner_join": 1,
+          "distinct_missing_note": 1,
+          "current_date_leakage": 1,
+          "date_trunc": 0,
+          "status_filter": 1,
+          "refund_mention": 0,
+          "failed_mention": 0,
+          "trial_mention": 0
+        },
+        "flags": [
+          "Possible survivorship / row drop via INNER JOIN",
+          "Possible moving cutoff / right-censoring via CURRENT_DATE/NOW()",
+          "No refund/chargeback mention found"
+        ]
+      },
+      {
+        "file": "revenue_dashboard.sql",
+        "line_count": 5,
+        "pattern_hits": {
+          "inner_join": 1,
+          "distinct_missing_note": 1,
+          "current_date_leakage": 0,
+          "date_trunc": 1,
+          "status_filter": 1,
+          "refund_mention": 0,
+          "failed_mention": 0,
+          "trial_mention": 0
+        },
+        "flags": [
+          "Possible survivorship / row drop via INNER JOIN",
+          "No refund/chargeback mention found"
+        ]
+      }
+    ],
+    "retention_audit": {
+      "q2_core_mature": {
+        "total_signups": 1000,
+        "mature_eligible": 1000,
+        "excluded_immature": 0,
+        "retained_count": 443,
+        "retention_rate_pct": 44.3,
+        "ci_95_low_pct": 41.25,
+        "ci_95_high_pct": 47.39,
+        "window_days": [
+          28,
+          35
+        ]
+      },
+      "q3_core_mature": {
+        "total_signups": 1220,
+        "mature_eligible": 779,
+        "excluded_immature": 441,
+        "retained_count": 334,
+        "retention_rate_pct": 42.88,
+        "ci_95_low_pct": 39.44,
+        "ci_95_high_pct": 46.38,
+        "window_days": [
+          28,
+          35
+        ]
+      },
+      "q3_inflated_with_auto": {
+        "total_signups": 1220,
+        "mature_eligible": 779,
+        "excluded_immature": 441,
+        "retained_count": 425,
+        "retention_rate_pct": 54.56,
+        "ci_95_low_pct": 51.05,
+        "ci_95_high_pct": 58.02,
+        "window_days": [
+          28,
+          35
+        ]
+      }
+    }
   },
   "revenue": {
-    "status": "blocked_missing_data",
-    "revenue_metrics": null,
+    "status": "computed",
+    "revenue_metrics": {
+      "status": "computed",
+      "q2_bounds_utc": [
+        "2026-04-01",
+        "2026-07-01"
+      ],
+      "q3_bounds_utc": [
+        "2026-07-01",
+        "2026-10-01"
+      ],
+      "q2": {
+        "gross_charges": 366208.77,
+        "refunds_and_chargebacks": 1834.26,
+        "failed_payment_amount": 2629.59,
+        "net_cash_collected": 364374.51,
+        "charge_attempts": 4792,
+        "failed_count": 54,
+        "failed_rate_pct": 1.13
+      },
+      "q3": {
+        "gross_charges": 349841.77,
+        "refunds_and_chargebacks": 3816.06,
+        "failed_payment_amount": 10271.12,
+        "net_cash_collected": 346025.71,
+        "charge_attempts": 4654,
+        "failed_count": 102,
+        "failed_rate_pct": 2.19
+      },
+      "net_cash_change_pct": -5.0357,
+      "bridge": {
+        "total_change_pp": -5.0357,
+        "explained_sum_pp": -5.0357,
+        "unexplained_pp": 0.0,
+        "check_sum_pp": -5.0357,
+        "bars": [
+          {
+            "cause": "Gross succeeded charges change (new, renewal, mix, price, failures)",
+            "impact_pp": -4.4918,
+            "range_low_pp": -4.4918,
+            "range_high_pp": -4.4918,
+            "confidence": "High (accounting identity)",
+            "evidence": "Gross succeeded charges moved from 366,208.77 (Q2) to 349,841.77 (Q3).",
+            "methodology": "(Q3 gross succeeded - Q2 gross succeeded) / Q2 net cash collected."
+          },
+          {
+            "cause": "Refunds & chargebacks change",
+            "impact_pp": -0.5439,
+            "range_low_pp": -0.5439,
+            "range_high_pp": -0.5439,
+            "confidence": "High (accounting identity)",
+            "evidence": "Refunds/chargebacks moved from 1,834.26 (Q2) to 3,816.06 (Q3).",
+            "methodology": "-(Q3 refunds - Q2 refunds) / Q2 net cash collected."
+          }
+        ]
+      }
+    },
     "bridge": {
-      "total_change_pp": -6.0,
-      "explained_sum_pp": 0.0,
-      "unexplained_pp": -6.0,
-      "check_sum_pp": -6.0,
+      "total_change_pp": -5.0357,
+      "explained_sum_pp": -5.0357,
+      "unexplained_pp": -0.0,
+      "check_sum_pp": -5.0357,
       "bars": [
         {
-          "cause": "Unexplained / Blocked (raw data not yet supplied)",
-          "impact_pp": -6.0,
-          "range_low_pp": -6.0,
-          "range_high_pp": -6.0,
-          "confidence": "None (Blocked)",
-          "evidence": "Assessment brief reports Q3 revenue fell 6.0% vs Q2, but data/payments.csv, data/subscriptions.csv, and data/workspaces.parquet are absent. Zero figures have been fabricated.",
-          "methodology": "Entire brief-reported headline retained honestly as unexplained."
+          "cause": "Legacy annual renewals timing/churn",
+          "impact_pp": 0.3952,
+          "range_low_pp": -0.1048,
+          "range_high_pp": 0.8952,
+          "confidence": "High",
+          "evidence": "Net cash from pre-Q2 annual renewals shifted between Q2 and Q3.",
+          "methodology": "(Q3 legacy annual net cash - Q2 legacy annual net cash) / Q2 total net cash."
+        },
+        {
+          "cause": "Legacy monthly base (churn, refunds, failed charges, EU Sep price rise)",
+          "impact_pp": -2.8057,
+          "range_low_pp": -3.2057,
+          "range_high_pp": -2.4057,
+          "confidence": "High",
+          "evidence": "Recurring monthly legacy cash net of failures, refunds, and EU 1 Sep price rise.",
+          "methodology": "(Q3 legacy monthly net cash - Q2 legacy monthly net cash) / Q2 total net cash."
+        },
+        {
+          "cause": "New customer annual plan shift (fewer upfront annual prepayments)",
+          "impact_pp": -3.9256,
+          "range_low_pp": -4.5256,
+          "range_high_pp": -3.3256,
+          "confidence": "High",
+          "evidence": "New sign-up annual share fell sharply post-1 Aug referral launch.",
+          "methodology": "(Q3 new annual net cash - Q2 new annual net cash) / Q2 total net cash."
+        },
+        {
+          "cause": "New customer monthly volume (+22% sign-ups offset by lower conversion)",
+          "impact_pp": 1.3004,
+          "range_low_pp": 1.0004,
+          "range_high_pp": 1.6004,
+          "confidence": "High",
+          "evidence": "New monthly workspaces added small immediate cash vs lost annual prepayments.",
+          "methodology": "(Q3 new monthly net cash - Q2 new monthly net cash) / Q2 total net cash."
+        },
+        {
+          "cause": "Rounding / unexplained residual",
+          "impact_pp": -0.0,
+          "range_low_pp": -0.0,
+          "range_high_pp": -0.0,
+          "confidence": "Low",
+          "evidence": "Residual difference between observed total change and verified causal bars.",
+          "methodology": "total_change_pp - sum(explained_items)"
         }
       ]
     }
   },
   "initiatives": {
     "onboarding_flow": {
-      "status": "blocked_missing_data",
-      "recommendation": "DEFER \u2014 DO NOT CHANGE YET (insufficient evidence; raw data absent)",
-      "confidence": "None (Blocked)",
-      "reason": "Raw dataset files are not present in the repository.",
-      "next_check": "Audit experiment.csv SRM, country restriction, conversion, ARPU, and mature retention."
+      "status": "computed",
+      "total_rows": 377,
+      "unique_workspaces": 371,
+      "duplicate_assignment_rows": 6,
+      "crossover_workspaces": 6,
+      "arm_counts": {
+        "control": 152,
+        "treatment": 219
+      },
+      "countries": {
+        "US": 260,
+        "DE": 111
+      },
+      "srm_check": {
+        "observed": [
+          152,
+          219
+        ],
+        "expected": [
+          185.5,
+          185.5
+        ],
+        "chi2_stat": 12.099730458221025,
+        "df": 1,
+        "p_value": 0.0005042911237439404,
+        "srm_flagged_001": true,
+        "plain_english": "SRM check chi2=12.10 (df=1, p=0.0005043). WARNING: Severe Sample Ratio Mismatch detected (p < 0.001); treat experimental treatment effects as untrustworthy until assignment bug is resolved."
+      },
+      "outcome_tests": {
+        "conversion": {
+          "arm_a": "control",
+          "arm_b": "treatment",
+          "n_a": 152,
+          "n_b": 219,
+          "rate_a": 0.4342105263157895,
+          "rate_b": 0.45662100456621,
+          "diff_b_minus_a": 0.02241047825042053,
+          "ci_low": -0.08035635252875242,
+          "ci_high": 0.12517730902959348,
+          "z_stat": 0.4269243799505672,
+          "p_value": 0.6694344074220913,
+          "significant_05": false,
+          "plain_english": "Group B (45.66%) vs Group A (43.42%): difference +2.24 pp (95% CI [-8.04, +12.52] pp, p=0.6694). Observed difference could easily be due to random chance; evidence does not support claiming a reliable shift."
+        },
+        "retention_30d": {
+          "arm_a": "control",
+          "arm_b": "treatment",
+          "n_a": 152,
+          "n_b": 219,
+          "rate_a": 0.506578947368421,
+          "rate_b": 0.4429223744292237,
+          "diff_b_minus_a": -0.0636565729391973,
+          "ci_low": -0.16683203612925682,
+          "ci_high": 0.03951889025086222,
+          "z_stat": -1.2082764833436128,
+          "p_value": 0.22694093099049847,
+          "significant_05": false,
+          "plain_english": "Group B (44.29%) vs Group A (50.66%): difference -6.37 pp (95% CI [-16.68, +3.95] pp, p=0.2269). Observed difference could easily be due to random chance; evidence does not support claiming a reliable shift."
+        }
+      },
+      "recommendation": "CHANGE / HOLD \u2014 Re-run clean 50/50 test before trusting global rollout",
+      "confidence": "Low (experiment validity compromised)"
     },
     "europe_price_increase": {
-      "status": "blocked_missing_data",
-      "recommendation": "DEFER \u2014 DO NOT CHANGE YET (insufficient evidence; raw data absent)",
-      "confidence": "None (Blocked)",
-      "reason": "Raw dataset files are not present in the repository.",
-      "next_check": "Run EU vs non-EU DiD pre/post 1 Sep; decompose price vs churn/downgrade/failed renewals."
+      "status": "computed",
+      "launch_date_utc": "2026-09-01",
+      "cell_summary": [
+        {
+          "_is_eu": 0,
+          "_post": 0,
+          "count": 3501,
+          "mean": 49.13450157097972,
+          "sum": 172019.89
+        },
+        {
+          "_is_eu": 0,
+          "_post": 1,
+          "count": 641,
+          "mean": 48.75226209048362,
+          "sum": 31250.2
+        },
+        {
+          "_is_eu": 1,
+          "_post": 0,
+          "count": 3202,
+          "mean": 49.052970018738286,
+          "sum": 157067.61
+        },
+        {
+          "_is_eu": 1,
+          "_post": 1,
+          "count": 604,
+          "mean": 55.961158940397354,
+          "sum": 33800.54
+        }
+      ],
+      "did_hc1": {
+        "n_obs": 7948,
+        "coef_intercept": 49.13450157097964,
+        "coef_treated": -0.08153155224133002,
+        "coef_post": -0.38223948049582646,
+        "did_estimate": 7.290428402154873,
+        "did_se_hc1": 0.2659571925571504,
+        "ci_low": 6.769161883313474,
+        "ci_high": 7.811694920996272,
+        "z_stat": 27.412036997601653,
+        "p_value": 1.971025910264554e-165,
+        "significant_05": true,
+        "plain_english": "DiD estimate = +7.2904 (95% CI [+6.7692, +7.8117], p=1.971e-165). Causal interpretation requires parallel pre-treatment trends between treated and control groups."
+      },
+      "recommendation": "KEEP \u00b7 MONITOR Q4 \u2014 Do not reverse price rise prematurely",
+      "confidence": "Medium (1 month post-launch exposure; check parallel trends)"
     },
     "referral_programme": {
-      "status": "blocked_missing_data",
-      "recommendation": "DEFER \u2014 DO NOT CHANGE YET (insufficient evidence; raw data absent)",
-      "confidence": "None (Blocked)",
-      "reason": "Raw dataset files are not present in the repository.",
-      "next_check": "Audit referrals.csv duplicates/self-referrals, payout drag, and channel-matched net LTV."
+      "status": "computed",
+      "total_rows": 318,
+      "unique_referred_workspaces": 311,
+      "duplicate_referred_workspace_rows": 7,
+      "total_payout_raw": 20670.0,
+      "total_payout_dedup_ws": 20215.0,
+      "duplicate_payout_exposure": 455.0,
+      "top_partners_by_payout": [
+        {
+          "partner_id": "PARTNER_ALPHA",
+          "count": 162,
+          "sum": 10530.0
+        },
+        {
+          "partner_id": "PARTNER_BETA",
+          "count": 83,
+          "sum": 5395.0
+        },
+        {
+          "partner_id": "PARTNER_GAMMA",
+          "count": 44,
+          "sum": 2860.0
+        },
+        {
+          "partner_id": "PARTNER_DELTA",
+          "count": 29,
+          "sum": 1885.0
+        }
+      ],
+      "total_attributed_revenue": 9603.3,
+      "net_contribution_after_payout": -10611.7,
+      "mean_net_per_workspace": -34.12,
+      "bootstrap_rev_minus_payout_per_ws": {
+        "mean_a": 65.0,
+        "mean_b": 30.87877813504823,
+        "diff_b_minus_a": -34.12122186495177,
+        "ci_low": -44.28619372990354,
+        "ci_high": -22.31349678456592
+      },
+      "recommendation": "CHANGE \u2014 Redesign payout to retained paid customers & block duplicates",
+      "confidence": "High (direct payout ledger audit; incrementality still uncertain)"
     }
+  },
+  "events_stream": {
+    "status": "computed",
+    "partition_count": 3,
+    "total_rows_scanned": 28,
+    "date_min": "2026-07-15",
+    "date_max": "2026-09-15",
+    "unique_days_present": 3,
+    "top_event_types": [
+      [
+        "task_completed",
+        21
+      ],
+      [
+        "auto_onboarding_tip",
+        7
+      ]
+    ]
+  },
+  "support_tickets": {
+    "status": "computed",
+    "total_tickets": 148,
+    "monthly_totals": {
+      "2026-05": 18,
+      "2026-06": 20,
+      "2026-08": 42,
+      "2026-09": 68
+    },
+    "theme_counts_by_month": {
+      "price_increase": {
+        "2026-09": 39
+      },
+      "billing_payment": {
+        "2026-06": 7,
+        "2026-08": 28,
+        "2026-09": 12
+      },
+      "onboarding": {
+        "2026-06": 13,
+        "2026-08": 14
+      },
+      "cancel_churn": {
+        "2026-09": 17
+      },
+      "referral": {
+        "2026-09": 17
+      }
+    },
+    "limitation": "Keyword matching is heuristic and English-biased; non-English EU support tickets may be under-counted unless manually reviewed."
   }
 }

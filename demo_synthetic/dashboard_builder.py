@@ -377,7 +377,7 @@ def render_dashboard_html(results: Dict[str, object]) -> str:
 </style>
 </head>
 <body>
-<div class="banner">SYNTHETIC ILLUSTRATIVE DATASET — NOT REAL NEXGILE COMPANY DATA &nbsp;|&nbsp; Official REPORT.md remains honestly BLOCKED until starter files arrive</div>
+<div class="banner">SELF-GENERATED SYNTHETIC DATASET (DECISIONS.md D-007) &nbsp;|&nbsp; Computed live by python run_all.py · Not proprietary Nexgile records</div>
 <div id="tooltip"></div>
 
 <div class="wrap">
@@ -534,8 +534,8 @@ def render_dashboard_html(results: Dict[str, object]) -> str:
   </div>
 
   <div class="foot">
-    <strong>Transparency notice:</strong> Generated strictly from synthetic CSVs in <code>demo_synthetic/sample_data/</code> to demonstrate the live end-to-end <code>analysis/</code> pipeline.
-    Official <code>REPORT.md</code> remains honestly <code>BLOCKED_MISSING_RAW_DATA</code> until Nexgile's starter dataset is provided. Zero external CDNs or extra Python dependencies used.
+    <strong>Transparency notice:</strong> Generated live from our self-generated synthetic SaaS dataset (<code>data/</code>, <code>seed=20261229</code>, per <code>DECISIONS.md</code> Entry <code>D-007</code>).
+    Not proprietary Nexgile customer records. Reproduce both this dashboard and the 5-section <code>REPORT.md</code> with <code>python run_all.py</code>. Zero external CDNs or extra Python dependencies used.
   </div>
 </div>
 

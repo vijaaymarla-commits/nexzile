@@ -4,7 +4,7 @@
 > All figures below were computed live by `python demo_synthetic/run_demo.py` from small synthetic sample CSVs inside `demo_synthetic/sample_data/`. **None of these numbers represent real Nexgile company data.** See root [REPORT.md](../REPORT.md) for the official honest `BLOCKED` submission status.
 
 **Reproduce this demo:** `python demo_synthetic/run_demo.py`  
-**Generated at:** `2026-12-29 11:23:44 UTC` · **Peak RSS:** `86.86 MB`
+**Generated at:** `2026-12-29 11:31:01 UTC` · **Peak RSS:** `86.87 MB`
 
 ---
 

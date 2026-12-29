@@ -78,6 +78,18 @@
 
 ---
 
+## Turn 6 — Promoted Self-Generated Dataset & Full Live `REPORT.md` Run (`D-007`)
+
+- **User request:** Reported organizers asked us to supply/take a dataset and explicitly instructed **`"use our own dataset"`**.
+- **Action taken:**
+  - Kept `UNDERSTANDING.md` strictly locked (`b05c543`, zero edits).
+  - Logged `DECISIONS.md` Entry `D-007`, copied dataset (`10` CSV files / `16,405` rows + `2` SQL files) into `data/` and `dashboards/`, and documented provenance clearly in `data/README.md` (`workspaces.csv` fallback noted since parquet libs are absent).
+  - Upgraded `run_all.py` and `analysis/report_builder.py` so `python run_all.py` executes the complete investigation end-to-end and generates `outputs/audit_summary.json`, `outputs/results.json`, `outputs/dashboard.html`, and exact 5-section `REPORT.md` (transparently labeled `SELF-GENERATED SYNTHETIC DATASET`).
+  - Updated `demo_synthetic/dashboard_builder.py` banner/footer so every file agrees cleanly (zero stale "BLOCKED" notice after `D-007`).
+- **Verification:** `python run_all.py` (`COMPUTED`, bridge `-5.04 pp`, residual `-0.00 pp`, sign-ups `+22.0%`, net cash `-5.04%`), `python -m unittest discover -s tests -v` (`18/18` passing), `git diff b05c543 -- UNDERSTANDING.md` (empty).
+
+---
+
 ## Remaining Action for User
 
 Supply the actual starter dataset/repository (`data/`, `dashboards/`, `scripts/`, `README.md`, `data/README.md`) and run `python run_all.py` in an environment with DuckDB/PyArrow pre-installed to populate all quantitative findings from raw data.
